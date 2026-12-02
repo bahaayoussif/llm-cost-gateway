@@ -1,0 +1,26 @@
+# feature<TAB>prompt. Invented prompts with deliberate repeats, to demonstrate caching and routing.
+support	What are your opening hours?
+support	How do I reset my password?
+support	What are your opening hours?
+support	Where can I download my invoice?
+support	How do I reset my password?
+support	Do you ship internationally?
+support	What are your opening hours?
+support	How do I cancel my subscription?
+support	How do I reset my password?
+search	Summarise this product title in five words: stainless steel insulated water bottle 750 ml
+search	Suggest three synonyms for 'laptop bag'
+search	Suggest three synonyms for 'laptop bag'
+search	Translate 'free delivery' into Spanish
+search	Translate 'free delivery' into Spanish
+analytics	Analyze last quarter's churn drivers and compare the trade-off between discounting and onboarding improvements.
+analytics	Compare weekly active users with monthly active users and explain step by step why the ratio fell.
+analytics	Give me a one-line summary of today's signups.
+analytics	Give me a one-line summary of today's signups.
+engineering	Debug this stack trace and propose a fix: KeyError 'user_id' in session middleware after token refresh.
+engineering	Refactor a 300-line function into smaller units and describe the architecture you would choose.
+engineering	Write a regex for a five-digit postal code.
+engineering	Write a regex for a five-digit postal code.
+legal	Compare these two contract clauses and analyse the legal risk of each for a software vendor.
+support	Do you ship internationally?
+support	Where can I download my invoice?

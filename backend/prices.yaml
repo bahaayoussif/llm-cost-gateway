@@ -1,0 +1,32 @@
+# Model tiers the gateway can route to.
+#
+# THE PRICES BELOW ARE EXAMPLE VALUES, NOT REAL QUOTES. Replace them with your
+# provider's current prices (US dollars per million tokens) before trusting any
+# cost figure this gateway reports.
+#
+# provider: mock               -> built-in fake model, no network, for demos and tests
+# provider: openai_compatible  -> any endpoint that speaks the OpenAI chat format,
+#                                 including Ollama for open-source models.
+#                                 See prices.ollama.yaml for a ready-made example.
+tiers:
+  small:
+    provider: mock
+    model: small-model
+    input_per_mtok: 0.20
+    output_per_mtok: 0.80
+  large:
+    provider: mock
+    model: large-model
+    input_per_mtok: 3.00
+    output_per_mtok: 12.00
+
+routing:
+  long_prompt_tokens: 400        # prompts longer than this go to the large tier
+  hard_keywords: [analyze, analyse, prove, derive, step by step, refactor, debug, compare, trade-off, architecture, legal, diagnose]
+
+cache:
+  ttl_seconds: 3600
+  semantic:                      # Chroma-backed cache that also matches reworded prompts
+    enabled: true
+    embedding: minilm            # minilm (downloads a small open-source model once) or hash (no download)
+    max_distance: 0.15           # cosine distance; lower is stricter, 0 disables fuzzy matches

@@ -1,0 +1,33 @@
+# Start everything:  docker compose up --build
+# Then open http://localhost:8080  (API docs: http://localhost:8000/docs)
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PRICES_FILE=${PRICES_FILE:-prices.yaml}
+      - CHROMA_PATH=/app/chroma_data
+      - LLM_BASE_URL=http://ollama:11434/v1
+    volumes:
+      - chroma_data:/app/chroma_data
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  # Open-source models. Started only with:  docker compose --profile llm up
+  ollama:
+    image: ollama/ollama
+    profiles: ["llm"]
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      - "11434:11434"
+
+volumes:
+  ollama_models:
+  chroma_data:

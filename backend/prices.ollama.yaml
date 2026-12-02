@@ -1,0 +1,34 @@
+# Open-source models served locally by Ollama (https://ollama.com).
+#
+#   ollama pull llama3.2:1b && ollama pull llama3.2
+#   PRICES_FILE=prices.ollama.yaml uvicorn app.main:app --reload
+#
+# Any model from the Ollama library works: change `model` below.
+#
+# Local models have no per-token bill, so the "prices" here stand for your own
+# compute cost. THE NUMBERS ARE EXAMPLE VALUES: estimate yours from hardware or
+# cloud GPU cost divided by tokens generated, or the savings report means nothing.
+tiers:
+  small:
+    provider: openai_compatible
+    base_url: http://localhost:11434/v1
+    model: llama3.2:1b
+    input_per_mtok: 0.02
+    output_per_mtok: 0.05
+  large:
+    provider: openai_compatible
+    base_url: http://localhost:11434/v1
+    model: llama3.2
+    input_per_mtok: 0.10
+    output_per_mtok: 0.25
+
+routing:
+  long_prompt_tokens: 400
+  hard_keywords: [analyze, analyse, prove, derive, step by step, refactor, debug, compare, trade-off, architecture, legal, diagnose]
+
+cache:
+  ttl_seconds: 3600
+  semantic:
+    enabled: true
+    embedding: minilm
+    max_distance: 0.15
